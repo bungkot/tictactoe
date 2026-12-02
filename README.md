@@ -1,63 +1,40 @@
 # Tic-Tac-Toe
 
-A planned two-player Tic-Tac-Toe submission for the [React / Next.js coding challenge](https://tremendous-tiger-a4a.notion.site/Test-1-Tic-Tac-Toe-React-App-22200bbdfc3b80d089deee909ae597e4).
+A two-player game of Tic-Tac-Toe built with Next.js, React 19, strict TypeScript, Tailwind CSS v4, and shadcn/ui conventions. X and O take turns on a 3x3 board; the game shows a winner or draw, and **New Game** resets it.
 
-> **Submission status: Not ready.** This workspace currently contains the challenge specification and GitHub Copilot harness, but no runnable application, public repository URL, or deployed site. The details below describe the intended submission, not a finished implementation.
+The New Game control is a local, token-styled native button following shadcn's source-component approach. It avoids adding Base UI and styling helper packages, which would violate this project's runtime dependency allowlist.
 
-## The game
-
-The goal is a focused, local two-player game: X and O take turns on a 3×3 board, the game announces a win or draw, and **New Game** resets the board. The challenge is complete only when these three behaviors work on the deployed public site.
-
-The project specification calls for:
-
-- Next.js App Router, strict TypeScript, and Tailwind CSS v4.
-- No backend; runtime dependencies limited to `next`, `react`, and `react-dom`.
-- X/O GIF marks with static PNG alternatives for reduced-motion preferences.
-- A compact, accessible interface with keyboard support and visible status updates.
-
-Scores, a computer opponent, move history, and other features are outside this submission's required scope.
-
-## Submission checklist
-
-Submit through the [challenge form](https://apply.capm.us), selecting **Tic-Tac-Toe**:
-
-- **Live app URL — required:** use the public Vercel production URL, not a preview deployment.
-- **GitHub repository URL — required:** the repository must be public.
-- **Screenshots — required:** upload screenshots of the running game in the form.
-- **Demo video — optional:** provide a public or unlisted recording link or upload a screen recording.
-- **Reviewer notes — optional:** include relevant context for the reviewer.
-
-| Submission item | Current status |
-|-----------------|----------------|
-| Public production URL | Not deployed |
-| Public GitHub repository | Not available |
-| Screenshots | Not available |
-| Demo video | Optional |
-| Reviewer notes | Optional |
-
-## Verification target
-
-The project harness defines `npm run verify` for local checks. After deployment, run the desktop end-to-end tests against the public URL:
+## Run locally
 
 ```sh
-BASE_URL=<production-url> npx playwright test --project=desktop
+npm ci
+npm run dev
 ```
 
-In PowerShell:
+Open [http://localhost:3000](http://localhost:3000).
+
+## Verify
+
+```sh
+npm run verify
+```
+
+The verification pipeline checks the human-owned test lock and design rules, runs ESLint and unit tests, builds the app, and runs desktop Playwright tests. End-to-end tests start the local development server automatically.
+
+After deployment, run the same browser tests against the live site:
 
 ```powershell
 $env:BASE_URL = '<production-url>'
 npx playwright test --project=desktop
 ```
 
-These commands cannot run yet because the application, package manifest, test suite, and scripts have not been added. Do not treat unavailable checks as passing.
+Tests and `.harness/tests.lock` are human-owned. Review changes before explicitly running `npm run lock:tests`; do not update the lock just to make a failing check pass.
 
 ## Project guidance
 
 - [Acceptance criteria](docs/ACCEPTANCE.md)
 - [Design direction](docs/DESIGN.md)
+- [Required icon assets](docs/ASSETS.md)
 - [UI anti-slop rules](docs/UI-ANTI-SLOP.md)
-- [Copilot harness and current workspace status](docs/HARNESS.md)
+- [Copilot harness](docs/HARNESS.md)
 - [Contributor and agent instructions](AGENTS.md)
-
-Tests and `.harness/tests.lock` are human-owned. Do not create or change them without explicit human approval.

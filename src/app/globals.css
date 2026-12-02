@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  --teal: #0f3d3e;
+  --bone: #f6efd9;
+  --ink: #17262b;
+  --x: #3a2fd4;
+  --o: #c26a00;
+}
+
+@theme inline {
+  --color-teal: var(--teal);
+  --color-bone: var(--bone);
+  --color-ink: var(--ink);
+  --color-x: var(--x);
+  --color-o: var(--o);
+  --font-sans: var(--font-bricolage);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    min-width: 320px;
+    background: var(--teal);
+  }
+
+  body {
+    min-height: 100svh;
+    margin: 0;
+    background: var(--teal);
+    color: var(--bone);
+    font-family: var(--font-bricolage), sans-serif;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

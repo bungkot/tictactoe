@@ -21,7 +21,7 @@ Everything else is deliberately quiet. Do not add a second creative moment.
 Hex values are allowed only in `src/app/globals.css`. Components use `var(--token)`.
 
 ## Typography
-One family: **Bricolage Grotesque** (`next/font/google`).
+One family: **Bricolage Grotesque**, self-hosted with `next/font/local` so builds do not depend on Google Fonts availability. The font is distributed under the SIL Open Font License in `src/app/fonts/OFL.txt`.
 Title 36px/800, status 24px/700, button 18px/700. Use sentence case, never ALL CAPS.
 
 ## Layout

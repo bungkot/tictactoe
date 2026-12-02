@@ -8,8 +8,13 @@
 | `o-win.gif` | O jumps and wiggles | infinite | winning O cell |
 | `x.png`, `o.png` | static final frame | - | `prefers-reduced-motion` fallback |
 
-These are target asset requirements, not a claim that the files currently exist. The current workspace has no `public/icons/` directory or `scripts/make-icons.py`.
+The generated assets live in `public/icons/`. Regenerate them with:
 
-When the application is implemented, generate or supply square, 128x128 icons with an opaque `--bone` background. Each GIF must be under 80KB and loop infinitely. To use custom icons, keep the required names and a square size of at least 96px. `npm run check:design` should validate the assets once that project script exists.
+```powershell
+python -m pip install pillow
+python scripts\make-icons.py
+```
 
-The PNG files are required as static reduced-motion fallbacks. A favicon at `src/app/icon.png` is not part of the acceptance contract.
+The generator creates square, 128x128 icons with an opaque `--bone` background. Each GIF is under 80KB and loops infinitely. Custom icons must keep the required names and be square, at least 96px, and under 80KB per GIF. `npm run check:design` validates that all required assets exist and meet the file-size limit.
+
+The favicon at `src/app/icon.png` is not part of the acceptance contract.
