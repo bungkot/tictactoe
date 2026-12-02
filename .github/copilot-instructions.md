@@ -22,7 +22,7 @@ Runtime dependencies are limited to `next`, `react`, and `react-dom`.
 ## UI contract (DO NOT change)
 - Cells: `data-testid="cell-0"` through `data-testid="cell-8"` (left to right, top to bottom), each a `<button>` with an `aria-label`.
 - The "X"/"O" mark text must be present in the DOM (visual GIF plus `sr-only` text).
-- Status: `data-testid="status"` with `Turn: X|O`, `Winner: X|O`, or `Draw!`.
+- Status: `data-testid="status"` with `Bot Turn`, `Human Turn`, `Bot Win`, `Human Win`, or `Draw!`.
 - Scoreboard: `score-x`, `score-draws`, and `score-o` show completed round totals; `leader-x` and `leader-o` identify the leader or a tie; `round` shows the next round number.
 - New round: `data-testid="new-game"`, label "New Game"; it resets only the current board.
 - Full reset: `data-testid="reset-all"`, label "Reset All"; it resets the board and all three scores.
@@ -32,7 +32,7 @@ Runtime dependencies are limited to `next`, `react`, and `react-dom`.
 - Use colors only through the `var(--teal|bone|ink|x|o)` tokens. Hex values are prohibited in components.
 - Use one font family. No gradients, glassmorphism, emoji, ALL CAPS, or soft gray shadows.
 - Use a hard shadow `shadow-[4px_4px_0_var(--ink)]`, a 3px `--ink` border, and a small fixed tilt per cell.
-- Use simple English copy, with no marketing language. Highlight the current leader without adding unrelated game features.
+- Use simple English copy, with no marketing language. Highlight the current leader without adding unrelated game features. Put "Good Luck!" to the right of the round below the scoreboard, and use the quiet italic footer specified in `docs/DESIGN.md`.
 - Skills in `.github/skills/` are supplementary and never override this file, acceptance criteria, design documents, or pinned dependency versions. Use `anti-ui-slop` only for relevant UI work; its optional Uizze service is not required and must not be configured without explicit approval. Use `vercel-react-best-practices` only for applicable performance decisions and APIs supported by the project's pinned versions. `shadcn` is opt-in: do not introduce shadcn, its components, or dependencies unless explicitly requested.
 
 ## Mandatory rules

@@ -28,15 +28,17 @@ simple, opinionated, and fit for the exam. Many of these rules are enforced auto
 - Extra badges, streaks, or reward systems beyond the scoreboard and leader indicator.
 
 ## Recommended
-- One visual motif (Bot and Human sticker icons, with a familiar filled Human profile). The GIFs are still images; keep everything else still except for one-shot result feedback, including the brief win fireworks.
+- One visual motif (Bot and Human sticker icons, with a familiar filled Human profile). The GIFs are still images; keep everything else still except for win fireworks and draw wobble that repeat until New Game or Reset All.
 - Keep the requested scoreboard in one segmented strip, with a clear leader and no reward clutter.
+- Keep "Good Luck!" to the right of the round below the scoreboard, with a quiet, letter-spaced italic footer set well below the action buttons.
 - Let visual structure communicate information: tile borders = cell boundaries, ring = winning cell.
-- Use specific copy: "Turn: X", not "It's your move!".
+- Use specific copy: "Bot Turn" or "Human Turn", not "It's your move!".
 - Make it functional first, then polish. Remove one decorative element before finishing.
 
 ## Review checklist (check every item)
 - [ ] Playable without reading instructions
 - [ ] One quiet visual motif: the static Bot/Human GIF stickers
+- [ ] "Good Luck!" is right aligned under the scoreboard, with the quiet, letter-spaced italic footer well below the action buttons
 - [ ] Scoreboard is a single segmented strip; no unrelated badges or reward systems
 - [ ] Colors use tokens only; contrast requirements are met
 - [ ] One font; no ALL CAPS
@@ -44,7 +46,7 @@ simple, opinionated, and fit for the exam. Many of these rules are enforced auto
 - [ ] At 360px: the board fits without horizontal scrolling
 - [ ] Tab reaches cells and button with visible focus; Enter/Space places a mark
 - [ ] Reduced motion replaces GIFs with PNGs
-- [ ] Winner has visible one-shot fireworks; draw has a distinct status animation; both are disabled for reduced motion
+- [ ] Winner fireworks and distinct draw wobble repeat only until New Game or Reset All; both are disabled for reduced motion
 - [ ] `npm run check:design` passes when the application scaffold and script are present
 - [ ] Would removing one decorative element still leave a complete design? If yes, remove it.
 

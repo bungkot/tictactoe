@@ -16,7 +16,7 @@ Focus on the single game flow:
 
 - Reach each of the nine board cells and the New Game button using the keyboard.
 - Place X and O with Enter or Space, and verify focus remains visible as turns change.
-- Verify the status announces `Turn: X|O`, `Winner: X|O`, or `Draw!` as appropriate.
+- Verify the status announces `Bot Turn`, `Human Turn`, `Bot Win`, `Human Win`, or `Draw!` as appropriate.
 - Check that each cell has an accessible name and that marks have text alternatives in the DOM.
 - Check that reduced-motion preferences use static PNG marks instead of animated GIFs.
 - Check that the board fits at 360px without horizontal scrolling and that touch targets meet the project's 44px minimum.

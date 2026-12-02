@@ -78,12 +78,18 @@ if (
 }
 if (
   !/\.status-win\s*\{[^}]*animation:\s*winner-pop\s+450ms/.test(css) ||
-  !/\.status-draw\s*\{[^}]*animation:\s*draw-wobble\s+450ms/.test(css) ||
+  !/\.status-win::before,\s*\.status-win::after\s*\{[^}]*animation:\s*winner-firework\s+900ms[^;]*infinite/.test(
+    css,
+  ) ||
+  !/\.status-draw\s*\{[^}]*animation:\s*draw-wobble\s+0\.8s[^;]*infinite/.test(css) ||
   !/@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.status-win,\s*\.status-draw\s*\{\s*animation:\s*none;/.test(
+    css,
+  ) ||
+  !/@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.status-win::before,\s*\.status-win::after\s*\{\s*display:\s*none;\s*animation:\s*none;/.test(
     css,
   )
 ) {
-  failures.push("Winner and draw status motion must be distinct, brief, and disabled for reduced motion.");
+  failures.push("Winner fireworks and draw wobble must repeat only with motion enabled.");
 }
 const componentText = await Promise.all(
   [...components, "src/lib/game.ts", "src/lib/icons.ts"].map((path) => read(path)),
@@ -117,10 +123,17 @@ if (
 ) {
   failures.push("The status, New Game, and Reset All test IDs must remain present.");
 }
-if (!/role="status"/.test(page) || !/Turn: \$\{currentPlayer\}/.test(page)) {
+if (
+  !/role="status"/.test(page) ||
+  !/currentPlayer === "X" \? "Bot Turn" : "Human Turn"/.test(page)
+) {
   failures.push("The live status must announce the current turn.");
 }
-if (!/getWinner\(board\)/.test(page) || !/Winner: \$\{winner\}/.test(page) || !/"Draw!"/.test(page)) {
+if (
+  !/getWinner\(board\)/.test(page) ||
+  !/winner === "X" \? "Bot Win" : "Human Win"/.test(page) ||
+  !/"Draw!"/.test(page)
+) {
   failures.push("The winner and draw status states must remain present.");
 }
 if (
@@ -132,6 +145,8 @@ if (
   !/data-testid="leader-x"/.test(page) ||
   !/data-testid="leader-o"/.test(page) ||
   !/data-testid="round"/.test(page) ||
+  !/Good Luck!/.test(page) ||
+  !/Every game starts with one move\./.test(page) ||
   !/<dt className="text-xs font-bold sm:text-sm">Bot<\/dt>/.test(page) ||
   !/Draws/.test(page) ||
   !/<dt className="text-xs font-bold sm:text-sm">Human<\/dt>/.test(page) ||

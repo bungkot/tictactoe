@@ -48,9 +48,9 @@ export default function Home() {
     resetScoreboard();
   }
 
-  let status = `Turn: ${currentPlayer}`;
+  let status = currentPlayer === "X" ? "Bot Turn" : "Human Turn";
   if (winner) {
-    status = `Winner: ${winner}`;
+    status = winner === "X" ? "Bot Win" : "Human Win";
   } else if (draw) {
     status = "Draw!";
   }
@@ -92,8 +92,9 @@ export default function Home() {
           </div>
         </dl>
       </section>
-      <div className="w-full max-w-[448px] text-sm font-semibold text-bone">
+      <div className="flex w-full max-w-[448px] items-center justify-between text-sm font-semibold text-bone">
         <span data-testid="round">Round {completedGames + 1}</span>
+        <span>Good Luck!</span>
       </div>
       <p
         className={`min-h-8 text-center text-2xl font-bold leading-8 text-bone ${
@@ -124,6 +125,9 @@ export default function Home() {
           {scoreboardError}
         </p>
       ) : null}
+      <footer className="mt-12 w-full max-w-[448px] text-center text-sm tracking-[0.12em] italic text-bone/70">
+        Every game starts with one move.
+      </footer>
     </main>
   );
 }

@@ -6,7 +6,7 @@ Simple, warm, and memorable. Not a template.
 A pencil-and-paper game. The page's job is to let people start playing within 2 seconds without reading anything.
 
 ## One memorable element
-**Bot and Human sticker icons** distinguish Player X and Player O on the board. The Human mark uses a familiar filled head-and-shoulders profile. These are visual marks only; both moves are still played manually. The title is plain text with no surrounding icons. The GIFs are static so they never blink or repeat distracting motion. Accessible text and game rules continue to use X and O.
+**Bot and Human sticker icons** distinguish Player X and Player O on the board. The Human mark uses a familiar filled head-and-shoulders profile. These are visual marks only; both moves are still played manually. The title is plain text with no surrounding icons. The GIFs are static so they never blink or repeat distracting motion. Cell mark text and game rules continue to use X and O; turn and result statuses use Bot and Human.
 The scoreboard is the main game-progression surface: three connected columns for Bot (X), Draws, and Human (O); the leader is identified with a short label. Keep the round number visible near the current-turn status.
 
 ## Tokens
@@ -28,8 +28,8 @@ Title 36px/800, status 24px/700, button 18px/700. Use sentence case, never ALL C
 ```
               Tic-Tac-Toe
            + Bot | Draws | Human +
-                Round 1
-                Turn: X
+                Round 1                 Good Luck!
+                Bot Turn
         +-----+-----+-----+
         |     |     |     |     3x3, centered column, max 448px
         +-----+-----+-----+     slightly tilted tiles (fixed, not random)
@@ -38,25 +38,27 @@ Title 36px/800, status 24px/700, button 18px/700. Use sentence case, never ALL C
         |     |     |     |
         +-----+-----+-----+
             ( New Game )
+        Every game starts with one move.
 ```
-One centered column, with no enclosing card around the board. The scoreboard is a single segmented strip, not three floating cards. Keep both actions together below the board. Works from 360px and up.
+One centered column, with no enclosing card around the board. The scoreboard is a single segmented strip, not three floating cards. Keep both actions together below the board, then leave a generous vertical gap before the footer. Works from 360px and up.
 
 ## Visual language
 - Tiles: 12px radius, 3px `--ink` border, hard `4px 4px 0 --ink` shadow. On press: shift 4px and remove the shadow.
 - Tile tilts: `[-1.2, 0.8, -0.6, 0.9, -0.4, 1.1, -0.9, 0.5, -1]` degrees. Keep them subtle so they feel like stickers.
 - X uses the Bot sticker and O uses the Human sticker. A winner uses that mark's static `-win` GIF variant and a `--bone` ring with a 4px gap.
 - Scoreboard: use one 3-column panel, large color-tokenized totals, and a concise "Leading" / "Tied" indicator. Do not add badges, streaks, or unrelated rewards.
+- Put "Good Luck!" at the right of the round number directly below the scoreboard.
 - Actions: "New Game" starts the next round and preserves totals; "Reset All" clears the board and persistent totals.
-- Keep results in the status text; no modal or falling confetti. A win gets two brief firework bursts around the status.
+- Keep results in the status text: "Bot Win", "Human Win", or "Draw!"; no modal or falling confetti. A win gets two repeating firework bursts around the status until New Game or Reset All.
 
 ## Motion
 - Bot and Human mark GIFs contain a single still frame and loop without visual changes. They never blink, bounce, or animate.
-- The result status animates once: a short pop-in and two visible firework bursts for a winner, and a short horizontal wobble for a draw. Do not animate the board or repeat the effects.
-- Interaction: <= 100ms transitions on hover/press. No looping or other automatic motion.
+- The winner status pops in once while two firework bursts repeat until the round is reset; a draw gets a distinct wobble that repeats until the round is reset. Do not animate the board.
+- Interaction: <= 100ms transitions on hover/press. Result feedback is the only looping motion.
 - `prefers-reduced-motion`: `<picture>` loads a static PNG instead of the GIF, and all result status and firework animations are disabled.
 
 ## Copy
-Use plain English and everyday verbs. Text: title, status, scoreboard labels, "New Game", and "Reset All". No tagline.
+Use plain English and everyday words. Statuses: "Bot Turn", "Human Turn", "Bot Win", "Human Win", and "Draw!". Other text: title, scoreboard labels, "Good Luck!", "New Game", and "Reset All". End with the modestly sized, letter-spaced italic footer "Every game starts with one move." Avoid marketing copy.
 
 ## Accessibility (minimum requirements)
 Visible keyboard focus (4px `--bone` outline), an `aria-label` on each cell, status with `role="status"`,

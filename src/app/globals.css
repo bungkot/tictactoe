@@ -66,7 +66,7 @@
     -21px -21px currentColor;
   content: "";
   pointer-events: none;
-  animation: winner-firework 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: winner-firework 900ms cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
 .status-win::before {
@@ -84,7 +84,7 @@
 }
 
 .status-draw {
-  animation: draw-wobble 450ms ease-in-out both;
+  animation: draw-wobble 0.8s ease-in-out infinite;
 }
 
 @keyframes winner-firework {
@@ -128,23 +128,27 @@
 @keyframes draw-wobble {
   0%,
   100% {
-    transform: translateX(0);
+    transform: translateX(0) rotate(0) scale(1);
   }
 
-  20% {
-    transform: translateX(-3px);
+  18% {
+    transform: translateX(-8px) rotate(-2deg) scale(1.04);
   }
 
-  40% {
-    transform: translateX(3px);
+  36% {
+    transform: translateX(8px) rotate(2deg) scale(1.04);
   }
 
-  60% {
-    transform: translateX(-2px);
+  54% {
+    transform: translateX(-6px) rotate(-1.5deg) scale(1.02);
   }
 
-  80% {
-    transform: translateX(2px);
+  72% {
+    transform: translateX(6px) rotate(1.5deg) scale(1.02);
+  }
+
+  86% {
+    transform: translateX(-2px) rotate(-0.5deg) scale(1);
   }
 }
 
