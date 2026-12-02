@@ -5,7 +5,7 @@ type BoardViewProps = {
   board: Board;
   currentPlayer: Player;
   winner: Player | null;
-  onMove: (board: Board) => void;
+  onMove: (index: number) => void;
 };
 
 export function BoardView({ board, currentPlayer, winner, onMove }: BoardViewProps) {
@@ -21,13 +21,12 @@ export function BoardView({ board, currentPlayer, winner, onMove }: BoardViewPro
       {board.map((player, index) => (
         <CellButton
           key={`${index}-${player ?? "empty"}`}
-          board={board}
           index={index}
           player={player}
           currentPlayer={currentPlayer}
           isWinningCell={winningLine?.some((cellIndex) => cellIndex === index) ?? false}
           gameEnded={gameEnded}
-          onMove={onMove}
+          onMove={() => onMove(index)}
         />
       ))}
     </div>

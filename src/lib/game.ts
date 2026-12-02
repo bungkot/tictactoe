@@ -1,6 +1,8 @@
 export type Player = "X" | "O";
 export type Cell = Player | null;
 export type Board = readonly [Cell, Cell, Cell, Cell, Cell, Cell, Cell, Cell, Cell];
+export type GameResult = Player | "draw";
+export type Scoreboard = Readonly<{ x: number; draws: number; o: number }>;
 
 export const WINNING_LINES = [
   [0, 1, 2],
@@ -15,6 +17,16 @@ export const WINNING_LINES = [
 
 export function newBoard(): Board {
   return [null, null, null, null, null, null, null, null, null];
+}
+
+export function newScoreboard(): Scoreboard {
+  return { x: 0, draws: 0, o: 0 };
+}
+
+export function recordResult(scoreboard: Scoreboard, result: GameResult): Scoreboard {
+  if (result === "X") return { ...scoreboard, x: scoreboard.x + 1 };
+  if (result === "O") return { ...scoreboard, o: scoreboard.o + 1 };
+  return { ...scoreboard, draws: scoreboard.draws + 1 };
 }
 
 export function nextPlayer(board: Board): Player {

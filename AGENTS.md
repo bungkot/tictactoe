@@ -3,7 +3,7 @@
 Exam MVP project: Next.js Tic-Tac-Toe. Read these in order before changing anything:
 
 1. `.github/copilot-instructions.md`: primary rules and UI contract
-2. `docs/ACCEPTANCE.md`: three acceptance criteria and their required evidence
+2. `docs/ACCEPTANCE.md`: four acceptance criteria and their required evidence
 3. `docs/DESIGN.md` and `docs/UI-ANTI-SLOP.md`: visual direction and prohibited patterns
 4. `.github/instructions/*.instructions.md`: folder-specific rules
 5. Relevant skills in `.github/skills/`: supplementary guidance only; project requirements and the pinned dependency versions take precedence. `shadcn` is opt-in and is not part of the current stack.

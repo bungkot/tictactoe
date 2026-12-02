@@ -25,9 +25,11 @@ simple, opinionated, and fit for the exam. Many of these rules are enforced auto
 - A hero with a giant number, statistics, and a gradient.
 - A cream + serif + terracotta or black + neon-green palette: defaults, not deliberate choices.
 - Decoration that does not help people play.
+- Extra badges, streaks, or reward systems beyond the scoreboard and leader indicator.
 
 ## Recommended
 - One visual motif (sticker icons). The GIFs are still images; keep everything else still too.
+- Keep the requested scoreboard in one segmented strip, with a clear leader and no reward clutter.
 - Let visual structure communicate information: tile borders = cell boundaries, ring = winning cell.
 - Use specific copy: "Turn: X", not "It's your move!".
 - Make it functional first, then polish. Remove one decorative element before finishing.
@@ -35,6 +37,7 @@ simple, opinionated, and fit for the exam. Many of these rules are enforced auto
 ## Review checklist (check every item)
 - [ ] Playable without reading instructions
 - [ ] One quiet visual motif: the static X/O GIF stickers
+- [ ] Scoreboard is a single segmented strip; no unrelated badges or reward systems
 - [ ] Colors use tokens only; contrast requirements are met
 - [ ] One font; no ALL CAPS
 - [ ] No gradients, blur, emoji, or soft gray shadows
@@ -46,6 +49,6 @@ simple, opinionated, and fit for the exam. Many of these rules are enforced auto
 
 ## How to prompt Copilot (examples)
 Poor: "make a modern and beautiful UI".
-Good: "Use the ui-designer agent. Follow docs/DESIGN.md. Use tiles with 3px --ink borders, hard shadows, and icons
-through the Mark component. Do not add elements beyond the title, status, board, and New Game. Run
-check:design and e2e."
+Good: "Use the ui-designer agent. Follow docs/DESIGN.md. Use tiles with 3px --ink borders, hard shadows, static
+GIF icons through Mark, and the requested three-part scoreboard. Keep New Game and Reset All distinct. Do not add
+unrelated rewards or pages. Run check:design and e2e."

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "files": {
-    "tests/e2e/game.spec.ts": "5f023757d67a74167908121efb584bdc665bdce92dce44b052dd4a4715766bf9",
-    "tests/game.test.ts": "d51d1c993c9a6cf58ad8162239c7900eb201f071c7b27e69cb91b159ce9e6d7c"
+    "tests/e2e/game.spec.ts": "b43bb6f9d5467b731a9217068723f70b9755232676500a92ba09e15bc2e8f475",
+    "tests/game.test.ts": "cb15a2570030630833581c6aa3ee36437fee3d2e777f1206c22edf463be71f7f"
   }
 }

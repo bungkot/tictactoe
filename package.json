@@ -15,7 +15,7 @@
     "check:tests": "node scripts/check-tests.mjs",
     "lock:tests": "node scripts/lock-tests.mjs",
     "check:design": "node scripts/check-design.mjs",
-    "verify": "npm run check:tests && npm run check:design && npm run lint && npm run test && npm run build && npm run test:e2e -- --project=desktop"
+    "verify": "npm run check:tests && npm run check:design && npm run lint && npm run test && npm run build && npm run test:e2e -- --project=desktop --project=mobile"
   },
   "dependencies": {
     "next": "16.4.6",

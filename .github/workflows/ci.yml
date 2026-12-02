@@ -14,4 +14,4 @@ jobs:
       - run: npm run test
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e -- --project=desktop
+      - run: npm run test:e2e -- --project=desktop --project=mobile

@@ -101,8 +101,12 @@ if (!/shadow-\[4px_4px_0_var\(--ink\)\]/.test(combined)) {
 if (!/bricolage-grotesque/.test(layout) || !/next\/font\/local/.test(layout)) {
   failures.push("The specified Bricolage Grotesque font is missing.");
 }
-if (!/data-testid="status"/.test(page) || !/data-testid="new-game"/.test(page)) {
-  failures.push("The status and New Game test IDs must remain present.");
+if (
+  !/data-testid="status"/.test(page) ||
+  !/data-testid="new-game"/.test(page) ||
+  !/data-testid="reset-all"/.test(page)
+) {
+  failures.push("The status, New Game, and Reset All test IDs must remain present.");
 }
 if (!/role="status"/.test(page) || !/Turn: \$\{currentPlayer\}/.test(page)) {
   failures.push("The live status must announce the current turn.");
@@ -110,8 +114,21 @@ if (!/role="status"/.test(page) || !/Turn: \$\{currentPlayer\}/.test(page)) {
 if (!/getWinner\(board\)/.test(page) || !/Winner: \$\{winner\}/.test(page) || !/"Draw!"/.test(page)) {
   failures.push("The winner and draw status states must remain present.");
 }
-if (!/New Game/.test(page) || !/Cell \$\{index \+ 1\}/.test(await read("src/components/cell.tsx"))) {
-  failures.push("The New Game label and accessible cell labels must remain present.");
+if (
+  !/New Game/.test(page) ||
+  !/Reset All/.test(page) ||
+  !/data-testid="score-x"/.test(page) ||
+  !/data-testid="score-draws"/.test(page) ||
+  !/data-testid="score-o"/.test(page) ||
+  !/data-testid="leader-x"/.test(page) ||
+  !/data-testid="leader-o"/.test(page) ||
+  !/data-testid="round"/.test(page) ||
+  !/Player X/.test(page) ||
+  !/Draws/.test(page) ||
+  !/Player O/.test(page) ||
+  !/Cell \$\{index \+ 1\}/.test(await read("src/components/cell.tsx"))
+) {
+  failures.push("The accessible scoreboard, round, and reset controls must remain present.");
 }
 const mark = await read("src/components/mark.tsx");
 if (!/prefers-reduced-motion: reduce/.test(mark) || !/icon\.reducedMotion/.test(mark)) {

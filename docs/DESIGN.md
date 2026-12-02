@@ -7,6 +7,7 @@ A pencil-and-paper game. The page's job is to let people start playing within 2 
 
 ## One memorable element
 **X and O sticker marks** give the paper board its character. Their GIFs are static so they never blink or repeat distracting motion. Everything else is deliberately quiet.
+The scoreboard is the main game-progression surface: three connected columns for Player X, Draws, and Player O; the leader is identified with a short label. Keep the round number visible near the current-turn status.
 
 ## Tokens
 | Token | Hex | Purpose |
@@ -26,6 +27,8 @@ Title 36px/800, status 24px/700, button 18px/700. Use sentence case, never ALL C
 ## Layout
 ```
         [X]  Tic-Tac-Toe  [O]
+        + Player X | Draws | Player O +
+                Round 1
                 Turn: X
         +-----+-----+-----+
         |     |     |     |     3x3, centered column, max 448px
@@ -36,12 +39,14 @@ Title 36px/800, status 24px/700, button 18px/700. Use sentence case, never ALL C
         +-----+-----+-----+
             ( New Game )
 ```
-One centered column, with no enclosing card. Works from 360px and up.
+One centered column, with no enclosing card around the board. The scoreboard is a single segmented strip, not three floating cards. Keep both actions together below the board. Works from 360px and up.
 
 ## Visual language
 - Tiles: 12px radius, 3px `--ink` border, hard `4px 4px 0 --ink` shadow. On press: shift 4px and remove the shadow.
 - Tile tilts: `[-1.2, 0.8, -0.6, 0.9, -0.4, 1.1, -0.9, 0.5, -1]` degrees. Keep them subtle so they feel like stickers.
 - Winner: a `--bone` ring with a 4px gap and the static `-win` GIF variant. The ring marks the winning cells; do not add an automatic animation.
+- Scoreboard: use one 3-column panel, large color-tokenized totals, and a concise "Leading" / "Tied" indicator. Do not add badges, streaks, or unrelated rewards.
+- Actions: "New Game" starts the next round and preserves totals; "Reset All" clears the board and persistent totals.
 - Show draws and wins only in the status text; no modal or confetti.
 
 ## Motion
@@ -50,7 +55,7 @@ One centered column, with no enclosing card. Works from 360px and up.
 - `prefers-reduced-motion`: `<picture>` loads a static PNG instead of the GIF.
 
 ## Copy
-Use plain English and everyday verbs. Text: title, status, and "New Game". No tagline.
+Use plain English and everyday verbs. Text: title, status, scoreboard labels, "New Game", and "Reset All". No tagline.
 
 ## Accessibility (minimum requirements)
 Visible keyboard focus (4px `--bone` outline), an `aria-label` on each cell, status with `role="status"`,

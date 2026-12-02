@@ -1,5 +1,5 @@
 import { Mark } from "@/components/mark";
-import { makeMove, type Board, type Player } from "@/lib/game";
+import type { Player } from "@/lib/game";
 
 const tiltClasses = [
   "rotate-[-1.2deg]",
@@ -14,17 +14,15 @@ const tiltClasses = [
 ] as const;
 
 type CellButtonProps = {
-  board: Board;
   index: number;
   player: Player | null;
   currentPlayer: Player;
   isWinningCell: boolean;
   gameEnded: boolean;
-  onMove: (board: Board) => void;
+  onMove: () => void;
 };
 
 export function CellButton({
-  board,
   index,
   player,
   currentPlayer,
@@ -42,7 +40,7 @@ export function CellButton({
       className={`relative grid aspect-square min-h-11 min-w-11 place-items-center rounded-xl border-[3px] border-ink bg-bone shadow-[4px_4px_0_var(--ink)] transition-transform duration-100 active:translate-x-1 active:translate-y-1 active:shadow-none focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-bone disabled:cursor-default ${tiltClasses[index]} ${isWinningCell ? "ring-4 ring-offset-4 ring-bone ring-offset-teal" : ""}`}
       data-testid={`cell-${index}`}
       disabled={disabled}
-      onClick={() => onMove(makeMove(board, index))}
+      onClick={onMove}
       type="button"
     >
       {player ? <Mark player={player} winning={isWinningCell} /> : null}

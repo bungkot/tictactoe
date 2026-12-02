@@ -6,6 +6,12 @@ test.beforeEach(async ({ page }) => {
 
 test("two players can place marks and the required GIFs load", async ({ page }) => {
   await expect(page.getByTestId("status")).toHaveText("Turn: X");
+  await expect(page.getByTestId("score-x")).toHaveText("0");
+  await expect(page.getByTestId("score-draws")).toHaveText("0");
+  await expect(page.getByTestId("score-o")).toHaveText("0");
+  await expect(page.getByTestId("round")).toHaveText("Round 1");
+  await expect(page.getByTestId("leader-x")).toHaveText("Tied");
+  await expect(page.getByTestId("leader-o")).toHaveText("Tied");
 
   await page.getByTestId("cell-0").click();
   await expect(page.getByTestId("status")).toHaveText("Turn: O");
@@ -33,9 +39,13 @@ test("announces a winner and New Game resets all cells", async ({ page }) => {
   await expect(page.getByTestId("cell-0").locator("img")).toHaveAttribute("src", /x-win\.gif/);
   await expect(page.getByTestId("cell-0")).toBeDisabled();
   await expect(page.getByTestId("cell-5")).toBeDisabled();
+  await expect(page.getByTestId("score-x")).toHaveText("1");
+  await expect(page.getByTestId("round")).toHaveText("Round 2");
 
   await page.getByTestId("new-game").click();
   await expect(page.getByTestId("status")).toHaveText("Turn: X");
+  await expect(page.getByTestId("score-x")).toHaveText("1");
+  await expect(page.getByTestId("round")).toHaveText("Round 2");
   for (let index = 0; index < 9; index++) {
     const cell = page.getByTestId(`cell-${index}`);
     await expect(cell).toBeEnabled();
@@ -50,6 +60,7 @@ test("announces a draw", async ({ page }) => {
 
   await expect(page.getByTestId("status")).toHaveText("Draw!");
   await expect(page.getByTestId("cell-8")).toBeDisabled();
+  await expect(page.getByTestId("score-draws")).toHaveText("1");
 });
 
 test("uses static marks for reduced motion and fits a narrow viewport", async ({ page }) => {
@@ -63,4 +74,84 @@ test("uses static marks for reduced motion and fits a narrow viewport", async ({
     .poll(() => image.evaluate((element: HTMLImageElement) => element.currentSrc))
     .toMatch(/\/icons\/x\.png$/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  await expect(page.getByTestId("score-x")).toBeVisible();
+  await expect(page.getByTestId("score-draws")).toBeVisible();
+  await expect(page.getByTestId("score-o")).toBeVisible();
+  await expect(page.getByTestId("new-game")).toBeVisible();
+  await expect(page.getByTestId("reset-all")).toBeVisible();
+});
+
+test("scores X wins, O wins, and draws across rounds and page reloads", async ({ page }) => {
+  for (const index of [0, 3, 1, 4, 2]) {
+    await page.getByTestId(`cell-${index}`).click();
+  }
+  await expect(page.getByTestId("score-x")).toHaveText("1");
+  await expect(page.getByTestId("leader-x")).toHaveText("Leading");
+
+  await page.getByTestId("new-game").click();
+  for (const index of [0, 3, 2, 4, 8, 5]) {
+    await page.getByTestId(`cell-${index}`).click();
+  }
+  await expect(page.getByTestId("status")).toHaveText("Winner: O");
+  await expect(page.getByTestId("score-o")).toHaveText("1");
+
+  await page.getByTestId("new-game").click();
+  for (const index of [0, 1, 2, 4, 3, 5, 7, 6, 8]) {
+    await page.getByTestId(`cell-${index}`).click();
+  }
+  await expect(page.getByTestId("status")).toHaveText("Draw!");
+  await expect(page.getByTestId("score-draws")).toHaveText("1");
+  await expect(page.getByTestId("round")).toHaveText("Round 4");
+  await expect(page.getByTestId("leader-x")).toHaveText("Tied");
+  await expect(page.getByTestId("leader-o")).toHaveText("Tied");
+
+  await page.reload();
+  await expect(page.getByTestId("score-x")).toHaveText("1");
+  await expect(page.getByTestId("score-draws")).toHaveText("1");
+  await expect(page.getByTestId("score-o")).toHaveText("1");
+  await expect(page.getByTestId("round")).toHaveText("Round 4");
+});
+
+test("Reset All clears the board and persistent scores", async ({ page }) => {
+  for (const index of [0, 3, 1, 4, 2]) {
+    await page.getByTestId(`cell-${index}`).click();
+  }
+  await page.getByTestId("new-game").click();
+  await page.getByTestId("cell-4").click();
+  await page.getByTestId("reset-all").click();
+
+  await expect(page.getByTestId("status")).toHaveText("Turn: X");
+  await expect(page.getByTestId("score-x")).toHaveText("0");
+  await expect(page.getByTestId("score-draws")).toHaveText("0");
+  await expect(page.getByTestId("score-o")).toHaveText("0");
+  await expect(page.getByTestId("round")).toHaveText("Round 1");
+
+  for (let index = 0; index < 9; index++) {
+    const cell = page.getByTestId(`cell-${index}`);
+    await expect(cell).toBeEnabled();
+    await expect(cell).toBeEmpty();
+  }
+
+  await page.reload();
+  await expect(page.getByTestId("score-x")).toHaveText("0");
+  await expect(page.getByTestId("score-draws")).toHaveText("0");
+  await expect(page.getByTestId("score-o")).toHaveText("0");
+});
+
+test("announces invalid saved scores and lets Reset All replace them", async ({ page }) => {
+  await page.evaluate(() => {
+    window.localStorage.setItem("tic-tac-toe:scoreboard:v1", "{invalid");
+  });
+  await page.reload();
+
+  const storageAlert = page.getByText("Saved scores could not be read. Use Reset All to replace them.", {
+    exact: true,
+  });
+  await expect(storageAlert).toBeVisible();
+  await page.getByTestId("reset-all").click();
+
+  await expect(storageAlert).toHaveCount(0);
+  await expect(page.getByTestId("score-x")).toHaveText("0");
+  await page.reload();
+  await expect(page.getByTestId("score-x")).toHaveText("0");
 });

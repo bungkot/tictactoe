@@ -5,7 +5,9 @@ import {
   isDraw,
   makeMove,
   newBoard,
+  newScoreboard,
   nextPlayer,
+  recordResult,
   type Board,
   WINNING_LINES,
 } from "@/lib/game";
@@ -71,5 +73,18 @@ describe("Tic-Tac-Toe game rules", () => {
 
     expect(getWinner(board)).toBe("X");
     expect(makeMove(board, 8)).toBe(board);
+  });
+
+  it("records X wins, O wins, and draws without mutating previous scores", () => {
+    const openingScores = newScoreboard();
+    const afterXWin = recordResult(openingScores, "X");
+    const afterDraw = recordResult(afterXWin, "draw");
+    const afterOWin = recordResult(afterDraw, "O");
+
+    expect(openingScores).toEqual({ x: 0, draws: 0, o: 0 });
+    expect(afterXWin).toEqual({ x: 1, draws: 0, o: 0 });
+    expect(afterDraw).toEqual({ x: 1, draws: 1, o: 0 });
+    expect(afterOWin).toEqual({ x: 1, draws: 1, o: 1 });
+    expect(afterOWin).not.toBe(afterDraw);
   });
 });

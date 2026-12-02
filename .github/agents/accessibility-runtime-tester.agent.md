@@ -34,7 +34,7 @@ Focus on the single game flow:
 - Do not implement fixes unless the user explicitly asks for code changes.
 - Do not claim screen-reader behavior without testing it.
 - Do not treat an automated score as proof that the game is accessible.
-- Keep recommendations within the three acceptance criteria and existing UI contract.
+- Keep recommendations within the four acceptance criteria and existing UI contract.
 
 ## Output
 
