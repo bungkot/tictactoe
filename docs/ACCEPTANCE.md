@@ -10,11 +10,11 @@ The checks below describe required behavior, not existing test titles. Add tests
 | 3 | New Game starts another round without clearing scores | Desktop and mobile e2e: after a completed game, the board is empty, the status is `Turn: X`, all cells are enabled, scores remain, and the next round number advances. |
 | 4 | Reset All clears the board and the persistent scoreboard | Desktop and mobile e2e: after a completed game and a new move, Reset All empties all cells, resets all scores and the round number, and the cleared scores remain after reload. |
 | + | Scores persist in this browser | Desktop and mobile e2e: completed X wins, O wins, and draws remain visible after a page reload. Scores are local to the browser and are not synced across devices. |
-| + | Winner and draw feedback is animated | Desktop and mobile e2e: the winner and draw status use distinct one-shot animations; both are disabled for reduced motion. |
+| + | Winner and draw feedback is animated | Desktop and mobile e2e: wins show two visible one-shot firework bursts around the status, draws use a distinct one-shot wobble, and all effects are disabled for reduced motion. |
 | + | Live site | After deployment, run `BASE_URL=<url> npx playwright test --project=desktop --project=mobile` against the live URL. In PowerShell, use `$env:BASE_URL='<url>'; npx playwright test --project=desktop --project=mobile`. |
 
 ## Out of scope (do not build)
-Computer opponent, move history, undo, dark mode, sound, confetti animation, online play, extra game modes, or multiple pages.
+Computer opponent, move history, undo, dark mode, sound, falling confetti, online play, extra game modes, or multiple pages. Brief CSS firework bursts around the winner status are in scope.
 
 ## UI contract
 - `cell-0..8`, `status`, `new-game` (data-testid)

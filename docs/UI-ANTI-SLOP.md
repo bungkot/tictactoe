@@ -28,7 +28,7 @@ simple, opinionated, and fit for the exam. Many of these rules are enforced auto
 - Extra badges, streaks, or reward systems beyond the scoreboard and leader indicator.
 
 ## Recommended
-- One visual motif (Bot and Human sticker icons). The GIFs are still images; keep everything else still except for the one-shot result status feedback.
+- One visual motif (Bot and Human sticker icons, with a familiar filled Human profile). The GIFs are still images; keep everything else still except for one-shot result feedback, including the brief win fireworks.
 - Keep the requested scoreboard in one segmented strip, with a clear leader and no reward clutter.
 - Let visual structure communicate information: tile borders = cell boundaries, ring = winning cell.
 - Use specific copy: "Turn: X", not "It's your move!".
@@ -44,7 +44,7 @@ simple, opinionated, and fit for the exam. Many of these rules are enforced auto
 - [ ] At 360px: the board fits without horizontal scrolling
 - [ ] Tab reaches cells and button with visible focus; Enter/Space places a mark
 - [ ] Reduced motion replaces GIFs with PNGs
-- [ ] Winner and draw status animations are distinct, one-shot, and disabled for reduced motion
+- [ ] Winner has visible one-shot fireworks; draw has a distinct status animation; both are disabled for reduced motion
 - [ ] `npm run check:design` passes when the application scaffold and script are present
 - [ ] Would removing one decorative element still leave a complete design? If yes, remove it.
 

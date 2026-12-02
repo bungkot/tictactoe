@@ -16,6 +16,6 @@ python -m pip install pillow
 python scripts\make-icons.py
 ```
 
-The generator creates square, 128x128 icons with an opaque `--bone` background. Bot and Human GIFs have a single still frame with an infinite-loop marker, so they never blink or move. All GIFs remain under 80KB. Custom icons must keep the required names and be square, at least 96px. `npm run check:design` validates that all required assets exist and meet the file-size limit.
+The generator creates square, 128x128 icons with an opaque `--bone` background. The Human mark is a filled, generic head-and-shoulders profile. Bot and Human GIFs have a single still frame with an infinite-loop marker, so they never blink or move. All GIFs remain under 80KB. Custom icons must keep the required names and be square, at least 96px. `npm run check:design` validates that all required assets exist and meet the file-size limit.
 
 The PNG files are required as static reduced-motion fallbacks. A favicon at `src/app/icon.png` is not part of the acceptance contract.

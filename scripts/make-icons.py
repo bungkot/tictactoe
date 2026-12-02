@@ -59,21 +59,15 @@ def render_mark(kind):
         drawing.line(((17, 53), (24, 53)), fill=color, width=7)
         drawing.line(((104, 53), (111, 53)), fill=color, width=7)
     elif kind == "human":
-        drawing.ellipse((45, 14, 83, 52), outline=color, width=9)
-        drawing.line(((53, 49), (53, 65)), fill=color, width=9)
-        drawing.line(((75, 49), (75, 65)), fill=color, width=9)
-        drawing.line(
-            bezier_points((22, 106), (22, 83), (34, 67), (54, 66)),
-            fill=color,
-            width=9,
+        shoulders = (
+            [(24, 108)]
+            + bezier_points((24, 108), (24, 84), (34, 66), (54, 65))[1:]
+            + [(54, 54), (74, 54), (74, 65)]
+            + bezier_points((74, 65), (94, 66), (104, 84), (104, 108))[1:]
+            + [(24, 108)]
         )
-        drawing.line(((54, 66), (64, 72), (74, 66)), fill=color, width=8, joint="curve")
-        drawing.line(
-            bezier_points((74, 66), (94, 67), (106, 83), (106, 106)),
-            fill=color,
-            width=9,
-        )
-        drawing.line(((22, 106), (106, 106)), fill=color, width=9)
+        drawing.polygon(shoulders, fill=color)
+        drawing.ellipse((45, 17, 83, 55), fill=color)
 
     return canvas
 

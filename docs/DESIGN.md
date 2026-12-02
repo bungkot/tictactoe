@@ -6,7 +6,7 @@ Simple, warm, and memorable. Not a template.
 A pencil-and-paper game. The page's job is to let people start playing within 2 seconds without reading anything.
 
 ## One memorable element
-**Bot and Human sticker icons** distinguish Player X and Player O on the board. These are visual marks only; both moves are still played manually. The title is plain text with no surrounding icons. The GIFs are static so they never blink or repeat distracting motion. Accessible text and game rules continue to use X and O.
+**Bot and Human sticker icons** distinguish Player X and Player O on the board. The Human mark uses a familiar filled head-and-shoulders profile. These are visual marks only; both moves are still played manually. The title is plain text with no surrounding icons. The GIFs are static so they never blink or repeat distracting motion. Accessible text and game rules continue to use X and O.
 The scoreboard is the main game-progression surface: three connected columns for Bot (X), Draws, and Human (O); the leader is identified with a short label. Keep the round number visible near the current-turn status.
 
 ## Tokens
@@ -47,13 +47,13 @@ One centered column, with no enclosing card around the board. The scoreboard is 
 - X uses the Bot sticker and O uses the Human sticker. A winner uses that mark's static `-win` GIF variant and a `--bone` ring with a 4px gap.
 - Scoreboard: use one 3-column panel, large color-tokenized totals, and a concise "Leading" / "Tied" indicator. Do not add badges, streaks, or unrelated rewards.
 - Actions: "New Game" starts the next round and preserves totals; "Reset All" clears the board and persistent totals.
-- Show draws and wins only in the status text; no modal or confetti.
+- Keep results in the status text; no modal or falling confetti. A win gets two brief firework bursts around the status.
 
 ## Motion
 - Bot and Human mark GIFs contain a single still frame and loop without visual changes. They never blink, bounce, or animate.
-- The result status animates once: a short pop-in for a winner and a short horizontal wobble for a draw. Do not animate the board or repeat the effects.
+- The result status animates once: a short pop-in and two visible firework bursts for a winner, and a short horizontal wobble for a draw. Do not animate the board or repeat the effects.
 - Interaction: <= 100ms transitions on hover/press. No looping or other automatic motion.
-- `prefers-reduced-motion`: `<picture>` loads a static PNG instead of the GIF, and result status animations are disabled.
+- `prefers-reduced-motion`: `<picture>` loads a static PNG instead of the GIF, and all result status and firework animations are disabled.
 
 ## Copy
 Use plain English and everyday verbs. Text: title, status, scoreboard labels, "New Game", and "Reset All". No tagline.

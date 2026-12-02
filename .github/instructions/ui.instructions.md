@@ -7,5 +7,5 @@ applyTo: "src/components/**,src/app/**"
 - Preserve `data-testid` values, status text, and exact "New Game" / "Reset All" labels. New Game keeps the scores; Reset All clears both the board and scores.
 - Render the persistent scoreboard as Bot, Draws, and Human, and show the next round and current leader. Bot maps to X; Human maps to O.
 - Keyboard focus must be visible. Touch targets must be at least 44px. Implement `prefers-reduced-motion` using `<picture>` with static PNG fallbacks; do not assume it is already implemented.
-- Non-GIF animation is prohibited except for interaction transitions of <= 150ms and the one-shot winner/draw status animations specified in `docs/DESIGN.md`; disable result animations for reduced motion.
+- Non-GIF animation is prohibited except for interaction transitions of <= 150ms and the one-shot winner/draw status animations specified in `docs/DESIGN.md`, including the brief winner firework bursts; disable all result animations for reduced motion.
 - Do not use `useEffect` for game logic.
