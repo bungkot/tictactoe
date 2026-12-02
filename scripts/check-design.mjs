@@ -9,6 +9,39 @@ async function read(path) {
   return readFile(join(root, path), "utf8");
 }
 
+function countGifFrames(data) {
+  let offset = 13;
+  const logicalScreenPacked = data[10];
+  if (logicalScreenPacked & 0x80) {
+    offset += 3 * 2 ** ((logicalScreenPacked & 0x07) + 1);
+  }
+
+  let frameCount = 0;
+  while (offset < data.length) {
+    const marker = data[offset++];
+    if (marker === 0x3b) return frameCount;
+    if (marker === 0x21) {
+      offset += 1;
+    } else if (marker === 0x2c) {
+      const packed = data[offset + 8];
+      offset += 9;
+      if (packed & 0x80) offset += 3 * 2 ** ((packed & 0x07) + 1);
+      offset += 1;
+      frameCount += 1;
+    } else {
+      throw new Error("Invalid GIF block.");
+    }
+
+    while (offset < data.length) {
+      const blockSize = data[offset++];
+      if (blockSize === 0) break;
+      offset += blockSize;
+    }
+  }
+
+  throw new Error("GIF trailer is missing.");
+}
+
 const [packageJson, css, page, layout, game, icons] = await Promise.all([
   read("package.json").then(JSON.parse),
   read("src/app/globals.css"),
@@ -108,6 +141,9 @@ for (const filename of ["x.gif", "o.gif", "x-win.gif", "o-win.gif", "x.png", "o.
       }
       if (!bytes.includes(Buffer.from("NETSCAPE2.0", "ascii"))) {
         failures.push(`GIF must loop infinitely: ${filename}`);
+      }
+      if (countGifFrames(bytes) !== 1) {
+        failures.push(`GIF must contain one still frame to prevent blinking: ${filename}`);
       }
     } else if (
       bytes.toString("hex", 0, 8) !== "89504e470d0a1a0a" ||

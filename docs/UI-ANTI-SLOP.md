@@ -2,7 +2,7 @@
 
 "Slop" means the generic look found on nearly every AI-generated page. We want the opposite:
 simple, opinionated, and fit for the exam. Many of these rules are enforced automatically by
-`npm run check:design` when that project script exists. The current workspace has no application package manifest or check script, so these checks are requirements, not currently executable gates.
+`npm run check:design`.
 
 ## Prohibited (intended automated checks)
 | Prohibited | Why | Planned check |
@@ -27,14 +27,14 @@ simple, opinionated, and fit for the exam. Many of these rules are enforced auto
 - Decoration that does not help people play.
 
 ## Recommended
-- One creative moment (GIF stickers). Keep everything else still.
+- One visual motif (sticker icons). The GIFs are still images; keep everything else still too.
 - Let visual structure communicate information: tile borders = cell boundaries, ring = winning cell.
 - Use specific copy: "Turn: X", not "It's your move!".
 - Make it functional first, then polish. Remove one decorative element before finishing.
 
 ## Review checklist (check every item)
 - [ ] Playable without reading instructions
-- [ ] Only one creative moment: the X/O GIFs
+- [ ] One quiet visual motif: the static X/O GIF stickers
 - [ ] Colors use tokens only; contrast requirements are met
 - [ ] One font; no ALL CAPS
 - [ ] No gradients, blur, emoji, or soft gray shadows

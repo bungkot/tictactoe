@@ -6,8 +6,7 @@ Simple, warm, and memorable. Not a template.
 A pencil-and-paper game. The page's job is to let people start playing within 2 seconds without reading anything.
 
 ## One memorable element
-**X and O stickers that draw themselves** (GIFs) when placed, then settle. The winning mark jumps in its winning GIF.
-Everything else is deliberately quiet. Do not add a second creative moment.
+**X and O sticker marks** give the paper board its character. Their GIFs are static so they never blink or repeat distracting motion. Everything else is deliberately quiet.
 
 ## Tokens
 | Token | Hex | Purpose |
@@ -42,11 +41,11 @@ One centered column, with no enclosing card. Works from 360px and up.
 ## Visual language
 - Tiles: 12px radius, 3px `--ink` border, hard `4px 4px 0 --ink` shadow. On press: shift 4px and remove the shadow.
 - Tile tilts: `[-1.2, 0.8, -0.6, 0.9, -0.4, 1.1, -0.9, 0.5, -1]` degrees. Keep them subtle so they feel like stickers.
-- Winner: a `--bone` ring with a 4px gap and the `-win` GIF variant. The winning GIF provides the jump; do not add a separate automatic CSS animation.
+- Winner: a `--bone` ring with a 4px gap and the static `-win` GIF variant. The ring marks the winning cells; do not add an automatic animation.
 - Show draws and wins only in the status text; no modal or confetti.
 
 ## Motion
-- GIF: draw for 0.4 seconds, bounce slightly, rest for ~2.6 seconds, then loop. `x.gif`/`o.gif` restart each time they are placed. Winning GIF motion is the only additional automatic motion.
+- Mark GIFs contain a single still frame and loop without visual changes. They never blink, bounce, or animate.
 - Interaction: <= 100ms transitions on hover/press. No other automatic motion.
 - `prefers-reduced-motion`: `<picture>` loads a static PNG instead of the GIF.
 
@@ -60,5 +59,4 @@ text contrast >= 4.5:1, graphic contrast >= 3:1, touch targets >= 44px.
 ## Regenerating icons
 `pip install pillow && python scripts/make-icons.py` (see the docstring for specifications).
 If `--bone`, `--x`, or `--o` changes, update the corresponding constants in that script.
-Limits: square, >= 96px (currently 128), < 80KB per GIF, animated, and infinitely looping.
-This is the planned generation command; `scripts/make-icons.py` is not present in the current workspace.
+Limits: square, >= 96px (currently 128), < 80KB per GIF, one frame, and an infinite loop marker.
