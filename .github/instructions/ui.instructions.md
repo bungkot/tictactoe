@@ -5,7 +5,7 @@ applyTo: "src/components/**,src/app/**"
 - Colors: use only `var(--...)` tokens. Hex values are allowed only in `globals.css`.
 - Mark icons: use the `Mark` component (GIF plus PNG fallback). Do not use emoji or icon-library SVGs.
 - Preserve `data-testid` values, status text, and exact "New Game" / "Reset All" labels. New Game keeps the scores; Reset All clears both the board and scores.
-- Render the persistent scoreboard as Player X, Draws, and Player O, and show the next round and current leader.
+- Render the persistent scoreboard as Bot, Draws, and Human, and show the next round and current leader. Bot maps to X; Human maps to O.
 - Keyboard focus must be visible. Touch targets must be at least 44px. Implement `prefers-reduced-motion` using `<picture>` with static PNG fallbacks; do not assume it is already implemented.
 - Non-GIF animation is prohibited except for interaction transitions of <= 150ms (hover/press).
 - Do not use `useEffect` for game logic.

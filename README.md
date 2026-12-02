@@ -2,6 +2,8 @@
 
 A two-player game of Tic-Tac-Toe built with Next.js, React 19, strict TypeScript, Tailwind CSS v4, and shadcn/ui conventions. X and O take turns on a 3x3 board; a local scoreboard tracks wins and draws across rounds.
 
+The board shows a Bot icon for X and a Human icon for O as visual marks only; two people still play both turns. The title has no icons.
+
 The New Game control is a local, token-styled native button following shadcn's source-component approach. It avoids adding Base UI and styling helper packages, which would violate this project's runtime dependency allowlist.
 
 **New Game** starts another round while preserving the scoreboard. **Reset All** clears the current board and all stored scores. Scores persist in versioned browser storage on this device; there is no account or cross-device sync.

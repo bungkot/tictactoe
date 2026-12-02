@@ -3,9 +3,9 @@
 Also read: `AGENTS.md`, `docs/ACCEPTANCE.md`, `docs/DESIGN.md`, `docs/UI-ANTI-SLOP.md`, and the applicable `.github/instructions/*.instructions.md`.
 
 ## Goals (pass if all four work on the live site)
-1. Two players take turns placing marks on a 3x3 board (X and O, GIF icons).
+1. Two players take turns placing marks on a 3x3 board (X and O labels, Bot and Human GIF icons).
 2. The game displays a winner or a draw.
-3. The scoreboard tracks Player X wins, draws, and Player O wins; results persist in versioned browser storage.
+3. The scoreboard tracks Bot (X) wins, draws, and Human (O) wins; results persist in versioned browser storage.
 4. New Game starts a fresh round without clearing the scoreboard. Reset All clears the board and all scores.
 Computer opponent, move history, undo, dark mode, sound, confetti, online play, and extra game modes remain out of scope.
 
@@ -26,7 +26,7 @@ Runtime dependencies are limited to `next`, `react`, and `react-dom`.
 - Scoreboard: `score-x`, `score-draws`, and `score-o` show completed round totals; `leader-x` and `leader-o` identify the leader or a tie; `round` shows the next round number.
 - New round: `data-testid="new-game"`, label "New Game"; it resets only the current board.
 - Full reset: `data-testid="reset-all"`, label "Reset All"; it resets the board and all three scores.
-- Icons: `public/icons/{x,o,x-win,o-win}.gif` plus `{x,o}.png` (reduced-motion fallback).
+- Icons: X uses `public/icons/bot.gif` / `bot-win.gif`; O uses `human.gif` / `human-win.gif`; reduced-motion fallbacks are `bot.png` and `human.png`. Bot/Human are visual labels only; moves are still made manually by two players.
 
 ## Design (summary; details in `docs/`)
 - Use colors only through the `var(--teal|bone|ink|x|o)` tokens. Hex values are prohibited in components.

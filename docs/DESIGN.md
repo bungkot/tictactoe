@@ -6,8 +6,8 @@ Simple, warm, and memorable. Not a template.
 A pencil-and-paper game. The page's job is to let people start playing within 2 seconds without reading anything.
 
 ## One memorable element
-**X and O sticker marks** give the paper board its character. Their GIFs are static so they never blink or repeat distracting motion. Everything else is deliberately quiet.
-The scoreboard is the main game-progression surface: three connected columns for Player X, Draws, and Player O; the leader is identified with a short label. Keep the round number visible near the current-turn status.
+**Bot and Human sticker icons** distinguish Player X and Player O on the board. These are visual marks only; both moves are still played manually. The title is plain text with no surrounding icons. The GIFs are static so they never blink or repeat distracting motion. Accessible text and game rules continue to use X and O.
+The scoreboard is the main game-progression surface: three connected columns for Bot (X), Draws, and Human (O); the leader is identified with a short label. Keep the round number visible near the current-turn status.
 
 ## Tokens
 | Token | Hex | Purpose |
@@ -26,8 +26,8 @@ Title 36px/800, status 24px/700, button 18px/700. Use sentence case, never ALL C
 
 ## Layout
 ```
-        [X]  Tic-Tac-Toe  [O]
-        + Player X | Draws | Player O +
+              Tic-Tac-Toe
+           + Bot | Draws | Human +
                 Round 1
                 Turn: X
         +-----+-----+-----+
@@ -44,13 +44,13 @@ One centered column, with no enclosing card around the board. The scoreboard is 
 ## Visual language
 - Tiles: 12px radius, 3px `--ink` border, hard `4px 4px 0 --ink` shadow. On press: shift 4px and remove the shadow.
 - Tile tilts: `[-1.2, 0.8, -0.6, 0.9, -0.4, 1.1, -0.9, 0.5, -1]` degrees. Keep them subtle so they feel like stickers.
-- Winner: a `--bone` ring with a 4px gap and the static `-win` GIF variant. The ring marks the winning cells; do not add an automatic animation.
+- X uses the Bot sticker and O uses the Human sticker. A winner uses that mark's static `-win` GIF variant and a `--bone` ring with a 4px gap; do not add an automatic animation.
 - Scoreboard: use one 3-column panel, large color-tokenized totals, and a concise "Leading" / "Tied" indicator. Do not add badges, streaks, or unrelated rewards.
 - Actions: "New Game" starts the next round and preserves totals; "Reset All" clears the board and persistent totals.
 - Show draws and wins only in the status text; no modal or confetti.
 
 ## Motion
-- Mark GIFs contain a single still frame and loop without visual changes. They never blink, bounce, or animate.
+- Bot and Human mark GIFs contain a single still frame and loop without visual changes. They never blink, bounce, or animate.
 - Interaction: <= 100ms transitions on hover/press. No other automatic motion.
 - `prefers-reduced-motion`: `<picture>` loads a static PNG instead of the GIF.
 

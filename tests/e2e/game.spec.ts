@@ -5,6 +5,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("two players can place marks and the required GIFs load", async ({ page }) => {
+  await expect(page.getByRole("heading", { name: "Tic-Tac-Toe" }).locator("img")).toHaveCount(0);
   await expect(page.getByTestId("status")).toHaveText("Turn: X");
   await expect(page.getByTestId("score-x")).toHaveText("0");
   await expect(page.getByTestId("score-draws")).toHaveText("0");
@@ -21,7 +22,7 @@ test("two players can place marks and the required GIFs load", async ({ page }) 
   await expect(page.getByTestId("cell-1")).toContainText("O");
   await expect(page.getByTestId("status")).toHaveText("Turn: X");
 
-  for (const [cellId, filename] of [["cell-0", "x.gif"], ["cell-1", "o.gif"]]) {
+  for (const [cellId, filename] of [["cell-0", "bot.gif"], ["cell-1", "human.gif"]]) {
     const image = page.getByTestId(cellId).locator("img");
     await expect(image).toHaveAttribute("src", new RegExp(`/icons/${filename.replace(".", "\\.")}`));
     await expect
@@ -36,7 +37,7 @@ test("announces a winner and New Game resets all cells", async ({ page }) => {
   }
 
   await expect(page.getByTestId("status")).toHaveText("Winner: X");
-  await expect(page.getByTestId("cell-0").locator("img")).toHaveAttribute("src", /x-win\.gif/);
+  await expect(page.getByTestId("cell-0").locator("img")).toHaveAttribute("src", /bot-win\.gif/);
   await expect(page.getByTestId("cell-0")).toBeDisabled();
   await expect(page.getByTestId("cell-5")).toBeDisabled();
   await expect(page.getByTestId("score-x")).toHaveText("1");
@@ -72,7 +73,7 @@ test("uses static marks for reduced motion and fits a narrow viewport", async ({
   const image = page.getByTestId("cell-0").locator("img");
   await expect
     .poll(() => image.evaluate((element: HTMLImageElement) => element.currentSrc))
-    .toMatch(/\/icons\/x\.png$/);
+    .toMatch(/\/icons\/bot\.png$/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   await expect(page.getByTestId("score-x")).toBeVisible();
   await expect(page.getByTestId("score-draws")).toBeVisible();
@@ -93,6 +94,7 @@ test("scores X wins, O wins, and draws across rounds and page reloads", async ({
     await page.getByTestId(`cell-${index}`).click();
   }
   await expect(page.getByTestId("status")).toHaveText("Winner: O");
+  await expect(page.getByTestId("cell-3").locator("img")).toHaveAttribute("src", /human-win\.gif/);
   await expect(page.getByTestId("score-o")).toHaveText("1");
 
   await page.getByTestId("new-game").click();

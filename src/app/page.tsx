@@ -2,7 +2,6 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { BoardView } from "@/components/board";
-import { Mark } from "@/components/mark";
 import { Button } from "@/components/ui/button";
 import {
   getWinner,
@@ -58,14 +57,8 @@ export default function Home() {
 
   return (
     <main className="flex min-h-svh w-full flex-col items-center justify-center gap-5 px-6 py-8 sm:gap-6">
-      <h1 className="flex items-center justify-center gap-2 text-center text-3xl font-extrabold leading-none tracking-tight text-bone sm:text-4xl">
-        <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center">
-          <Mark player="X" winning={false} size="title" />
-        </span>
-        <span>Tic-Tac-Toe</span>
-        <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center">
-          <Mark player="O" winning={false} size="title" />
-        </span>
+      <h1 className="text-center text-3xl font-extrabold leading-none tracking-tight text-bone sm:text-4xl">
+        Tic-Tac-Toe
       </h1>
       <section
         aria-label="Scoreboard"
@@ -73,7 +66,7 @@ export default function Home() {
       >
         <dl className="grid grid-cols-3 text-center">
           <div className="flex flex-col items-center border-r-[3px] border-ink px-2 py-2 sm:py-3">
-            <dt className="text-xs font-bold sm:text-sm">Player X</dt>
+            <dt className="text-xs font-bold sm:text-sm">Bot</dt>
             <dd className="text-3xl font-extrabold leading-tight text-x" data-testid="score-x">
               {scores.x}
             </dd>
@@ -89,7 +82,7 @@ export default function Home() {
             <span className="min-h-4 text-xs font-semibold text-teal">Rounds</span>
           </div>
           <div className="flex flex-col items-center px-2 py-2 sm:py-3">
-            <dt className="text-xs font-bold sm:text-sm">Player O</dt>
+            <dt className="text-xs font-bold sm:text-sm">Human</dt>
             <dd className="text-3xl font-extrabold leading-tight text-o" data-testid="score-o">
               {scores.o}
             </dd>

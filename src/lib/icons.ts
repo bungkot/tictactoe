@@ -8,13 +8,13 @@ export type MarkIcons = {
 
 export const MARK_ICONS: Record<Player, MarkIcons> = {
   X: {
-    still: "/icons/x.gif",
-    winning: "/icons/x-win.gif",
-    reducedMotion: "/icons/x.png",
+    still: "/icons/bot.gif",
+    winning: "/icons/bot-win.gif",
+    reducedMotion: "/icons/bot.png",
   },
   O: {
-    still: "/icons/o.gif",
-    winning: "/icons/o-win.gif",
-    reducedMotion: "/icons/o.png",
+    still: "/icons/human.gif",
+    winning: "/icons/human-win.gif",
+    reducedMotion: "/icons/human.png",
   },
 };

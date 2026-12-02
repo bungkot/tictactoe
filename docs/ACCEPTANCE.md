@@ -5,8 +5,8 @@ The checks below describe required behavior, not existing test titles. Add tests
 
 | # | Criterion | Required evidence |
 |---|----------|-------------|
-| 1 | Two players take turns on a 3x3 board (X and O, GIF icons) | Unit coverage: X starts, turns alternate, and occupied cells cannot be overwritten. Desktop and mobile e2e: both marks can be placed in order and the required GIFs load. |
-| 2 | Display a winner or a draw and record the result | Unit coverage: all eight winning lines, draw detection, result scoring, and no moves after the game ends. Desktop and mobile e2e: X win, O win, and draw show exact status text and increment only the matching score. |
+| 1 | Two players take turns on a 3x3 board (X and O labels, Bot and Human GIF icons) | Unit coverage: X starts, turns alternate, and occupied cells cannot be overwritten. Desktop and mobile e2e: both marks can be placed in order and the Bot/Human GIFs load. |
+| 2 | Display a winner or a draw and record the result | Unit coverage: all eight winning lines, draw detection, result scoring, and no moves after the game ends. Desktop and mobile e2e: X (Bot) win, O (Human) win, and draw show exact status text and increment only the matching score. |
 | 3 | New Game starts another round without clearing scores | Desktop and mobile e2e: after a completed game, the board is empty, the status is `Turn: X`, all cells are enabled, scores remain, and the next round number advances. |
 | 4 | Reset All clears the board and the persistent scoreboard | Desktop and mobile e2e: after a completed game and a new move, Reset All empties all cells, resets all scores and the round number, and the cleared scores remain after reload. |
 | + | Scores persist in this browser | Desktop and mobile e2e: completed X wins, O wins, and draws remain visible after a page reload. Scores are local to the browser and are not synced across devices. |
@@ -19,6 +19,7 @@ Computer opponent, move history, undo, dark mode, sound, confetti animation, onl
 - `cell-0..8`, `status`, `new-game` (data-testid)
 - Status text: `Turn: X|O`, `Winner: X|O`, `Draw!`
 - Scoreboard: `score-x`, `score-draws`, `score-o`, `leader-x`, `leader-o`, and `round` (data-testid)
+- Scoreboard labels: `Bot` (X), `Draws`, and `Human` (O)
 - Button labels: `New Game` (current round only) and `Reset All` (board plus scores)
 - Store only `{ version, scores: { x, draws, o } }` in versioned localStorage. Invalid or unavailable storage must be announced to the user.
-- Icons: `public/icons/x.gif`, `o.gif`, `x-win.gif`, `o-win.gif` (+ `x.png`, `o.png`)
+- Icons: X uses `public/icons/bot.gif` / `bot-win.gif`; O uses `human.gif` / `human-win.gif`; reduced-motion fallbacks use `bot.png` and `human.png`. Bot/Human are visual labels only; no computer opponent is implemented.

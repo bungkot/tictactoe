@@ -123,9 +123,9 @@ if (
   !/data-testid="leader-x"/.test(page) ||
   !/data-testid="leader-o"/.test(page) ||
   !/data-testid="round"/.test(page) ||
-  !/Player X/.test(page) ||
+  !/<dt className="text-xs font-bold sm:text-sm">Bot<\/dt>/.test(page) ||
   !/Draws/.test(page) ||
-  !/Player O/.test(page) ||
+  !/<dt className="text-xs font-bold sm:text-sm">Human<\/dt>/.test(page) ||
   !/Cell \$\{index \+ 1\}/.test(await read("src/components/cell.tsx"))
 ) {
   failures.push("The accessible scoreboard, round, and reset controls must remain present.");
@@ -140,11 +140,31 @@ if (!/<span className="sr-only">\{player\}<\/span>/.test(mark)) {
 if (!/export function (newBoard|nextPlayer|getWinner|isDraw|makeMove)/.test(game)) {
   failures.push("Required pure game functions are missing.");
 }
-if (!/x-win\.gif/.test(icons) || !/o-win\.gif/.test(icons)) {
-  failures.push("Winning mark icons are not mapped.");
+if (
+  !/bot\.gif/.test(icons) ||
+  !/bot-win\.gif/.test(icons) ||
+  !/bot\.png/.test(icons) ||
+  !/human\.gif/.test(icons) ||
+  !/human-win\.gif/.test(icons) ||
+  !/human\.png/.test(icons)
+) {
+  failures.push("Bot and Human icons, winning variants, and reduced-motion fallbacks must be mapped.");
 }
 
-for (const filename of ["x.gif", "o.gif", "x-win.gif", "o-win.gif", "x.png", "o.png"]) {
+for (const filename of [
+  "x.gif",
+  "o.gif",
+  "x-win.gif",
+  "o-win.gif",
+  "x.png",
+  "o.png",
+  "bot.gif",
+  "human.gif",
+  "bot-win.gif",
+  "human-win.gif",
+  "bot.png",
+  "human.png",
+]) {
   const path = join(root, "public", "icons", filename);
   try {
     const info = await stat(path);

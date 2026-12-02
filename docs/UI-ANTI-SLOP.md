@@ -28,7 +28,7 @@ simple, opinionated, and fit for the exam. Many of these rules are enforced auto
 - Extra badges, streaks, or reward systems beyond the scoreboard and leader indicator.
 
 ## Recommended
-- One visual motif (sticker icons). The GIFs are still images; keep everything else still too.
+- One visual motif (Bot and Human sticker icons). The GIFs are still images; keep everything else still too.
 - Keep the requested scoreboard in one segmented strip, with a clear leader and no reward clutter.
 - Let visual structure communicate information: tile borders = cell boundaries, ring = winning cell.
 - Use specific copy: "Turn: X", not "It's your move!".
@@ -36,7 +36,7 @@ simple, opinionated, and fit for the exam. Many of these rules are enforced auto
 
 ## Review checklist (check every item)
 - [ ] Playable without reading instructions
-- [ ] One quiet visual motif: the static X/O GIF stickers
+- [ ] One quiet visual motif: the static Bot/Human GIF stickers
 - [ ] Scoreboard is a single segmented strip; no unrelated badges or reward systems
 - [ ] Colors use tokens only; contrast requirements are met
 - [ ] One font; no ALL CAPS
