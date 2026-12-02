@@ -1,4 +1,4 @@
-"""Generate the six Tic-Tac-Toe mark assets specified in docs/ASSETS.md."""
+"""Generate Tic-Tac-Toe mark assets specified in docs/ASSETS.md."""
 
 from pathlib import Path
 
@@ -13,6 +13,30 @@ MARK_COLORS = {
     "human": "#c26a00",
 }
 OUTPUT = Path(__file__).resolve().parents[1] / "public" / "icons"
+
+
+def bezier_points(start, first_control, second_control, end, steps=24):
+    points = []
+    for step in range(steps + 1):
+        t = step / steps
+        inverse = 1 - t
+        points.append(
+            (
+                round(
+                    inverse**3 * start[0]
+                    + 3 * inverse**2 * t * first_control[0]
+                    + 3 * inverse * t**2 * second_control[0]
+                    + t**3 * end[0]
+                ),
+                round(
+                    inverse**3 * start[1]
+                    + 3 * inverse**2 * t * first_control[1]
+                    + 3 * inverse * t**2 * second_control[1]
+                    + t**3 * end[1]
+                ),
+            )
+        )
+    return points
 
 
 def render_mark(kind):
@@ -34,11 +58,22 @@ def render_mark(kind):
         drawing.line(((45, 80), (83, 80)), fill=color, width=7)
         drawing.line(((17, 53), (24, 53)), fill=color, width=7)
         drawing.line(((104, 53), (111, 53)), fill=color, width=7)
-    else:
-        drawing.ellipse((43, 20, 85, 62), outline=color, width=9)
-        drawing.arc((22, 52, 106, 126), 180, 360, fill=color, width=10)
-        drawing.line(((22, 89), (22, 104)), fill=color, width=10)
-        drawing.line(((106, 89), (106, 104)), fill=color, width=10)
+    elif kind == "human":
+        drawing.ellipse((45, 14, 83, 52), outline=color, width=9)
+        drawing.line(((53, 49), (53, 65)), fill=color, width=9)
+        drawing.line(((75, 49), (75, 65)), fill=color, width=9)
+        drawing.line(
+            bezier_points((22, 106), (22, 83), (34, 67), (54, 66)),
+            fill=color,
+            width=9,
+        )
+        drawing.line(((54, 66), (64, 72), (74, 66)), fill=color, width=8, joint="curve")
+        drawing.line(
+            bezier_points((74, 66), (94, 67), (106, 83), (106, 106)),
+            fill=color,
+            width=9,
+        )
+        drawing.line(((22, 106), (106, 106)), fill=color, width=9)
 
     return canvas
 

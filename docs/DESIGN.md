@@ -44,15 +44,16 @@ One centered column, with no enclosing card around the board. The scoreboard is 
 ## Visual language
 - Tiles: 12px radius, 3px `--ink` border, hard `4px 4px 0 --ink` shadow. On press: shift 4px and remove the shadow.
 - Tile tilts: `[-1.2, 0.8, -0.6, 0.9, -0.4, 1.1, -0.9, 0.5, -1]` degrees. Keep them subtle so they feel like stickers.
-- X uses the Bot sticker and O uses the Human sticker. A winner uses that mark's static `-win` GIF variant and a `--bone` ring with a 4px gap; do not add an automatic animation.
+- X uses the Bot sticker and O uses the Human sticker. A winner uses that mark's static `-win` GIF variant and a `--bone` ring with a 4px gap.
 - Scoreboard: use one 3-column panel, large color-tokenized totals, and a concise "Leading" / "Tied" indicator. Do not add badges, streaks, or unrelated rewards.
 - Actions: "New Game" starts the next round and preserves totals; "Reset All" clears the board and persistent totals.
 - Show draws and wins only in the status text; no modal or confetti.
 
 ## Motion
 - Bot and Human mark GIFs contain a single still frame and loop without visual changes. They never blink, bounce, or animate.
-- Interaction: <= 100ms transitions on hover/press. No other automatic motion.
-- `prefers-reduced-motion`: `<picture>` loads a static PNG instead of the GIF.
+- The result status animates once: a short pop-in for a winner and a short horizontal wobble for a draw. Do not animate the board or repeat the effects.
+- Interaction: <= 100ms transitions on hover/press. No looping or other automatic motion.
+- `prefers-reduced-motion`: `<picture>` loads a static PNG instead of the GIF, and result status animations are disabled.
 
 ## Copy
 Use plain English and everyday verbs. Text: title, status, scoreboard labels, "New Game", and "Reset All". No tagline.

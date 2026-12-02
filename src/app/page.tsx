@@ -96,7 +96,9 @@ export default function Home() {
         <span data-testid="round">Round {completedGames + 1}</span>
       </div>
       <p
-        className="min-h-8 text-center text-2xl font-bold leading-8 text-bone"
+        className={`min-h-8 text-center text-2xl font-bold leading-8 text-bone ${
+          winner ? "status-win" : draw ? "status-draw" : ""
+        }`}
         data-testid="status"
         role="status"
         aria-live="polite"

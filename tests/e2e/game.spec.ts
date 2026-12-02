@@ -36,7 +36,9 @@ test("announces a winner and New Game resets all cells", async ({ page }) => {
     await page.getByTestId(`cell-${index}`).click();
   }
 
-  await expect(page.getByTestId("status")).toHaveText("Winner: X");
+  const status = page.getByTestId("status");
+  await expect(status).toHaveText("Winner: X");
+  await expect(status).toHaveCSS("animation-name", "winner-pop");
   await expect(page.getByTestId("cell-0").locator("img")).toHaveAttribute("src", /bot-win\.gif/);
   await expect(page.getByTestId("cell-0")).toBeDisabled();
   await expect(page.getByTestId("cell-5")).toBeDisabled();
@@ -59,7 +61,9 @@ test("announces a draw", async ({ page }) => {
     await page.getByTestId(`cell-${index}`).click();
   }
 
-  await expect(page.getByTestId("status")).toHaveText("Draw!");
+  const status = page.getByTestId("status");
+  await expect(status).toHaveText("Draw!");
+  await expect(status).toHaveCSS("animation-name", "draw-wobble");
   await expect(page.getByTestId("cell-8")).toBeDisabled();
   await expect(page.getByTestId("score-draws")).toHaveText("1");
 });
@@ -80,6 +84,20 @@ test("uses static marks for reduced motion and fits a narrow viewport", async ({
   await expect(page.getByTestId("score-o")).toBeVisible();
   await expect(page.getByTestId("new-game")).toBeVisible();
   await expect(page.getByTestId("reset-all")).toBeVisible();
+
+  for (const index of [3, 1, 4, 2]) {
+    await page.getByTestId(`cell-${index}`).click();
+  }
+  const status = page.getByTestId("status");
+  await expect(status).toHaveText("Winner: X");
+  await expect(status).toHaveCSS("animation-name", "none");
+
+  await page.getByTestId("new-game").click();
+  for (const index of [0, 1, 2, 4, 3, 5, 7, 6, 8]) {
+    await page.getByTestId(`cell-${index}`).click();
+  }
+  await expect(status).toHaveText("Draw!");
+  await expect(status).toHaveCSS("animation-name", "none");
 });
 
 test("scores X wins, O wins, and draws across rounds and page reloads", async ({ page }) => {

@@ -76,6 +76,15 @@ if (
 ) {
   failures.push("Design tokens are missing from src/app/globals.css.");
 }
+if (
+  !/\.status-win\s*\{[^}]*animation:\s*winner-pop\s+450ms/.test(css) ||
+  !/\.status-draw\s*\{[^}]*animation:\s*draw-wobble\s+450ms/.test(css) ||
+  !/@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.status-win,\s*\.status-draw\s*\{\s*animation:\s*none;/.test(
+    css,
+  )
+) {
+  failures.push("Winner and draw status motion must be distinct, brief, and disabled for reduced motion.");
+}
 const componentText = await Promise.all(
   [...components, "src/lib/game.ts", "src/lib/icons.ts"].map((path) => read(path)),
 );
