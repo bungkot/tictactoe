@@ -5,12 +5,12 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 SIZE = 128
-BONE = "#f6efd9"
+BONE = "#11172a"
 MARK_COLORS = {
-    "x": "#3a2fd4",
-    "bot": "#3a2fd4",
-    "o": "#c26a00",
-    "human": "#c26a00",
+    "x": "#00eaff",
+    "bot": "#00eaff",
+    "o": "#ff43d1",
+    "human": "#ff43d1",
 }
 OUTPUT = Path(__file__).resolve().parents[1] / "public" / "icons"
 

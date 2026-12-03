@@ -37,7 +37,7 @@ export function CellButton({
   return (
     <button
       aria-label={`Cell ${index + 1}, ${cellDescription}${actionDescription}`}
-      className={`relative grid aspect-square min-h-11 min-w-11 place-items-center rounded-xl border-[3px] border-ink bg-bone shadow-[4px_4px_0_var(--ink)] transition-transform duration-100 active:translate-x-1 active:translate-y-1 active:shadow-none focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-bone disabled:cursor-default ${tiltClasses[index]} ${isWinningCell ? "ring-4 ring-offset-4 ring-bone ring-offset-teal" : ""}`}
+      className={`neon-cell relative grid aspect-square min-h-11 min-w-11 place-items-center rounded-xl border-[3px] border-x bg-bone shadow-[4px_4px_0_var(--ink)] transition-transform duration-100 active:translate-x-1 active:translate-y-1 active:shadow-none focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-x disabled:cursor-default ${tiltClasses[index]} ${isWinningCell ? "ring-4 ring-offset-4 ring-x ring-offset-teal" : ""}`}
       data-testid={`cell-${index}`}
       disabled={disabled}
       onClick={onMove}

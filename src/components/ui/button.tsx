@@ -13,12 +13,12 @@ export function Button({
 }: ButtonProps) {
   const variantClasses =
     variant === "outline"
-      ? "border-bone bg-transparent text-bone hover:bg-bone hover:text-ink"
-      : "border-ink bg-bone text-ink";
+      ? "border-o bg-transparent text-o hover:bg-o hover:text-teal"
+      : "border-x bg-bone text-ink hover:bg-x hover:text-teal";
 
   return (
     <button
-      className={`min-h-12 rounded-lg border-[3px] px-7 py-2 text-lg font-bold shadow-[4px_4px_0_var(--ink)] transition-colors duration-100 active:translate-x-1 active:translate-y-1 active:shadow-none focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-bone ${variantClasses} ${className}`}
+      className={`neon-button min-h-12 rounded-lg border-[3px] px-7 py-2 text-lg font-bold shadow-[4px_4px_0_var(--ink)] transition-colors duration-100 active:translate-x-1 active:translate-y-1 active:shadow-none focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-x ${variantClasses} ${className}`}
       data-size={size}
       data-variant={variant}
       type="button"

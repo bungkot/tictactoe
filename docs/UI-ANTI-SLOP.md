@@ -30,6 +30,7 @@ simple, opinionated, and fit for the exam. Many of these rules are enforced auto
 ## Recommended
 - One visual motif (Bot and Human sticker icons, with a familiar filled Human profile). The GIFs are still images; keep everything else still except for win fireworks and draw wobble that repeat until New Game or Reset All.
 - Keep the requested scoreboard in one segmented strip, with a clear leader and no reward clutter.
+- Use midnight surfaces with cyan Bot accents and magenta Human accents; keep neon glows token-colored and restrained.
 - Keep "Good Luck!" to the right of the round below the scoreboard, with a quiet, letter-spaced italic footer set well below the action buttons.
 - Let visual structure communicate information: tile borders = cell boundaries, ring = winning cell.
 - Use specific copy: "Bot Turn" or "Human Turn", not "It's your move!".
@@ -41,6 +42,7 @@ simple, opinionated, and fit for the exam. Many of these rules are enforced auto
 - [ ] "Good Luck!" is right aligned under the scoreboard, with the quiet, letter-spaced italic footer well below the action buttons
 - [ ] Scoreboard is a single segmented strip; no unrelated badges or reward systems
 - [ ] Colors use tokens only; contrast requirements are met
+- [ ] Midnight, cyan, and magenta palette uses restrained glows without gradients or glass
 - [ ] One font; no ALL CAPS
 - [ ] No gradients, blur, emoji, or soft gray shadows
 - [ ] At 360px: the board fits without horizontal scrolling

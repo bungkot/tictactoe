@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --teal: #0f3d3e;
-  --bone: #f6efd9;
-  --ink: #17262b;
-  --x: #3a2fd4;
-  --o: #c26a00;
+  --teal: #070b1f;
+  --bone: #11172a;
+  --ink: #eaffff;
+  --x: #00eaff;
+  --o: #ff43d1;
 }
 
 @theme inline {
@@ -31,7 +31,7 @@
     min-height: 100svh;
     margin: 0;
     background: var(--teal);
-    color: var(--bone);
+    color: var(--ink);
     font-family: var(--font-bricolage), sans-serif;
   }
 
@@ -40,11 +40,36 @@
   }
 }
 
+.neon-heading {
+  text-shadow: 0 0 10px var(--x), 0 0 24px var(--x);
+}
+
+.neon-copy {
+  text-shadow: 0 0 8px var(--x);
+}
+
+.neon-panel {
+  box-shadow: 0 0 14px var(--x), 4px 4px 0 var(--ink);
+}
+
+.neon-cell {
+  box-shadow: 0 0 10px var(--x), 4px 4px 0 var(--ink);
+}
+
+.neon-button {
+  box-shadow: 0 0 10px var(--x), 4px 4px 0 var(--ink);
+}
+
+.neon-button[data-variant="outline"] {
+  box-shadow: 0 0 10px var(--o), 4px 4px 0 var(--ink);
+}
+
 .status-win {
   position: relative;
   isolation: isolate;
   width: min(100%, 448px);
   animation: winner-pop 450ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  text-shadow: 0 0 10px var(--x), 0 0 24px var(--x);
 }
 
 .status-win::before,
