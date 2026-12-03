@@ -1,14 +1,17 @@
 # Tic-Tac-Toe
 
-A two-player game of Tic-Tac-Toe built with Next.js, React 19, strict TypeScript, Tailwind CSS v4, and shadcn/ui conventions. X and O take turns on a 3x3 board; a local scoreboard tracks wins and draws across rounds.
+A two-player Tic-Tac-Toe game built with Next.js 16, React 19, strict TypeScript, and Tailwind CSS v4. Players take turns on a 3x3 board: X is labeled Bot and O is labeled Human, but both players make moves manually. Wins and draws are kept in versioned browser storage on the current device.
 
-The board shows a Bot icon for X and a Human icon for O as visual marks only; two people still play both turns. The title has no icons.
+## What to expect
 
-The New Game control is a local, token-styled native button following shadcn's source-component approach. It avoids adding Base UI and styling helper packages, which would violate this project's runtime dependency allowlist.
-
-**New Game** starts another round while preserving the scoreboard. **Reset All** clears the current board and all stored scores. Scores persist in versioned browser storage on this device; there is no account or cross-device sync.
+- The game announces whose turn it is, a win, or a draw.
+- **New Game** clears the board and starts the next round without clearing scores.
+- **Reset All** clears the board and all scores.
+- Scores are not synced across browsers or devices. There is no computer opponent.
 
 ## Run locally
+
+Requires Node.js 20.9 or newer.
 
 ```sh
 npm ci
@@ -19,26 +22,37 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Verify
 
+Run the full local quality gate:
+
 ```sh
 npm run verify
 ```
 
-The verification pipeline checks the human-owned test lock and design rules, runs ESLint and unit tests, builds the app, and runs desktop Chrome plus Pixel 7 mobile-emulation Playwright tests. End-to-end tests start the local development server automatically.
+This runs, in order:
 
-After deployment, run the same browser tests against the live site:
+1. `check:tests` — confirms the human-owned test files still match their lock.
+2. `check:design` — checks design rules, project constraints, and required icon assets.
+3. `lint` — runs ESLint.
+4. `test` — runs the Vitest unit tests.
+5. `build` — compiles the production app and checks TypeScript.
+6. `test:e2e` — runs Playwright desktop and mobile browser tests.
+
+The test suite and `.harness/tests.lock` are human-owned. Do not edit them or update the lock without explicit human approval.
+
+## Reviewer guide
+
+- Start with the [acceptance criteria](docs/ACCEPTANCE.md) for required behavior and test evidence.
+- Check the [design direction](docs/DESIGN.md) and [UI anti-slop rules](docs/UI-ANTI-SLOP.md) for visual and accessibility requirements.
+- See [required icon assets](docs/ASSETS.md) for icon and reduced-motion fallbacks.
+- See [project and contributor instructions](AGENTS.md) and the [verification harness](docs/HARNESS.md) for scope, guardrails, and CI details.
+
+## Verify a deployment
+
+After deployment, run the desktop and mobile Playwright projects against the live URL. In PowerShell:
 
 ```powershell
 $env:BASE_URL = '<production-url>'
 npx playwright test --project=desktop --project=mobile
 ```
 
-Tests and `.harness/tests.lock` are human-owned. Review changes before explicitly running `npm run lock:tests`; do not update the lock just to make a failing check pass.
-
-## Project guidance
-
-- [Acceptance criteria](docs/ACCEPTANCE.md)
-- [Design direction](docs/DESIGN.md)
-- [Required icon assets](docs/ASSETS.md)
-- [UI anti-slop rules](docs/UI-ANTI-SLOP.md)
-- [Copilot harness](docs/HARNESS.md)
-- [Contributor and agent instructions](AGENTS.md)
+The live URL is a deployment prerequisite; local verification does not replace this release check.
